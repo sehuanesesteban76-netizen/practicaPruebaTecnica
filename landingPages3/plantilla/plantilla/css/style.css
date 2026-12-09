@@ -1,0 +1,361 @@
+/* Variables y base */
+:root {
+  --color-bg: #0F1720;
+  --color-surface: #1A2535;
+  --color-footer: #131D2A;
+  --color-accent: #FFB347;
+  --color-text: #FFFFFF;
+  --color-muted: #94A3B8;
+  --color-on-accent: #0F1720;
+  --color-error: #FF6B6B;
+  --pill: 999px;
+  --card: 20px;
+}
+/* El ancho declarado incluye borde y relleno. Así un campo al 100% cabe dentro de su formulario. */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 1rem/1.6 system-ui, sans-serif;
+}
+h1, h2, h3, p, blockquote {
+  margin: 0 0 .75rem;
+}
+h1, h2, h3 {
+  line-height: 1.18;
+}
+/* clamp fija un mínimo, un tamaño que crece con la pantalla y un máximo. */
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+}
+p {
+  color: var(--color-muted);
+}
+/* El 90% deja márgenes en móvil. max-width limita las líneas de texto en monitores grandes. */
+.container {
+  width: 90%;
+  max-width: 70rem;
+  margin: auto;
+}
+section {
+  padding-block: 3rem;
+}
+/* La cuadrícula empieza con una columna. La segunda aparece en la media query de tableta. */
+.split, .plans {
+  display: grid;
+  gap: 1.5rem;
+}
+.split > *, .plans > * {
+  min-width: 0;
+}
+a {
+  color: var(--color-accent);
+}
+a, summary, button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+a:hover, summary:hover, button:hover {
+  opacity: .85;
+}
+a:active, summary:active, button:active {
+  opacity: .7;
+}
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.eyebrow {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: .2rem .9rem;
+  border-radius: var(--pill);
+  color: var(--color-accent);
+  font-size: .875rem;
+}
+.btn-primary {
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border: 0;
+  border-radius: var(--pill);
+  padding: .65rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* Los dos formularios comparten controles. En móvil el botón queda debajo del correo. */
+form {
+  margin-top: 1rem;
+}
+label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .875rem;
+}
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.field {
+  min-width: 0;
+  flex: 1;
+}
+input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--pill);
+  border: 2px solid var(--color-muted);
+  padding: .65rem 1rem;
+  font: inherit;
+}
+.error {
+  display: none;
+  color: var(--color-error);
+}
+/* El navegador evalúa el correo después de la interacción. El selector + muestra el mensaje contiguo. */
+input:user-invalid {
+  border-color: var(--color-error);
+}
+input:user-invalid + .error {
+  display: block;
+}
+/* Encabezado */
+.site-header {
+  background: var(--color-footer);
+}
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: .6rem;
+  gap: 1rem;
+}
+.brand-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  gap: .3rem;
+}
+.brand-logo small {
+  color: var(--color-accent);
+  font-size: .8rem;
+}
+/* El checkbox recibe foco con Tab y cambia con Espacio. Su label es el control visible. */
+.menu-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+}
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.menu-checkbox:focus-visible + .menu-toggle {
+  outline: 3px solid var(--color-accent);
+}
+/* ~ selecciona la navegación que viene después del checkbox dentro del mismo padre. */
+.navigation {
+  display: none;
+  width: 100%;
+}
+.menu-checkbox:checked ~ .navigation {
+  display: block;
+}
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.navigation a, footer a {
+  padding-inline: .45rem;
+}
+summary {
+  display: list-item;
+  padding-block: .65rem;
+}
+/* Hero */
+/* La primera capa crea el resplandor. La segunda repite líneas diagonales sobre el fondo. */
+.hero {
+  padding-block: 5rem;
+  background: radial-gradient(ellipse at top right, #62462655, transparent 64%), repeating-linear-gradient(125deg, transparent 0 28px, #ffffff0a 28px 29px);
+}
+.hero-title {
+  max-width: 18ch;
+  font-size: clamp(2.35rem, 6vw, 4.75rem);
+}
+.hero-title span {
+  display: block;
+  color: var(--color-accent);
+}
+.hero p, .hero form {
+  max-width: 36rem;
+}
+/* Nosotros */
+.about-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--card);
+}
+/* Espacios */
+.space-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+.space-card, .testimonial-card, .plan, .newsletter {
+  background: var(--color-surface);
+  border-radius: var(--card);
+  padding: 1.5rem;
+}
+.space-card {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.icon {
+  color: var(--color-accent);
+}
+/* Preguntas y boletín */
+.question {
+  border-bottom: 1px solid var(--color-muted);
+}
+.question summary {
+  font-weight: 600;
+}
+/* Opiniones */
+.testimonial-card figure {
+  margin: 0;
+}
+.testimonial-card figcaption strong {
+  display: block;
+}
+/* El desbordamiento pertenece a la fila. Scroll snap alinea cada tarjeta al soltar el desplazamiento. */
+.carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+/* Los dos ceros impiden crecer o encoger. El 100% reserva una vista móvil por opinión. */
+.testimonial-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+.indicators {
+  display: flex;
+  justify-content: center;
+}
+.indicators a {
+  width: 44px;
+  justify-content: center;
+  text-decoration: none;
+}
+/* Precios */
+.plan {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+}
+.plan ul {
+  padding-left: 1.25rem;
+}
+/* El margen automático empuja los enlaces al pie aunque los beneficios ocupen alturas diferentes. */
+.plan .btn-primary {
+  margin-top: auto;
+}
+.plan:hover, .plan:focus-within, .featured {
+  border-color: var(--color-accent);
+}
+/* Pie de página */
+.site-footer {
+  background: var(--color-footer);
+  padding-block: 2rem;
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+/* Responsive: tableta */
+@media (min-width: 768px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  .form-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .newsletter .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  section {
+    padding-block: 4rem;
+  }
+}
+/* Responsive: escritorio */
+@media (min-width: 1024px) {
+  .menu-checkbox, .menu-toggle, .indicators {
+    display: none;
+  }
+  .navigation {
+    display: block;
+    width: auto;
+  }
+  .navigation ul {
+    flex-direction: row;
+    gap: .7rem;
+  }
+  .carousel, .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .newsletter .form-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+/* Respeta la preferencia de movimiento reducido al navegar entre secciones. */
+@media (prefers-reduced-motion: reduce) {
+  html, .carousel {
+    scroll-behavior: auto;
+  }
+}

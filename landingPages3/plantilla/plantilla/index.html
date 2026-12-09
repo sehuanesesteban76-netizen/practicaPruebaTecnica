@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="[Descripción del proyecto]">
+    <title>[Nombre del proyecto]</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- Inicio · Encabezado -->
+    <header class="site-header" id="home">
+      <div class="container header-row">
+        <a class="brand-logo" href="#home">[Marca] <small>[Descriptor]</small>
+      </a>
+      <input class="menu-checkbox" id="menu-checkbox" type="checkbox" aria-controls="primary-nav">
+      <label class="menu-toggle" for="menu-checkbox">
+        <span aria-hidden="true">☰</span> Menú</label>
+        <nav class="navigation" id="primary-nav" aria-label="Principal">
+          <ul>
+            <li>
+              <a href="#home">[Sección 1]</a>
+            </li>
+            <li>
+              <a href="#about">[Sección 2]</a>
+            </li>
+            <li>
+              <a href="#spaces">[Sección 3]</a>
+            </li>
+            <li>
+              <a href="#faq">[Sección 4]</a>
+            </li>
+            <li>
+              <a href="#testimonials">[Sección 5]</a>
+            </li>
+            <li>
+              <a href="#pricing">[Sección 6]</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- Fin · Encabezado -->
+    <main>
+      <!-- Inicio · Hero -->
+      <section class="hero" id="hero">
+        <div class="container">
+          <h1 class="hero-title">
+            <span>[Primera línea]</span> [Segunda línea]</h1>
+            <p>[Introducción]</p>
+            <form action="#hero">
+              <label for="hero-email">Correo electrónico</label>
+              <div class="form-row">
+                <div class="field">
+                  <input id="hero-email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required aria-describedby="hero-error">
+                  <small class="error" id="hero-error">Escribe un correo electrónico válido.</small>
+                </div>
+                <button class="btn-primary" type="submit">[Acción]</button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <!-- Fin · Hero -->
+        <!-- Inicio · Nosotros -->
+        <section class="container split" id="about">
+          <header class="section-intro">
+            <p class="eyebrow">[Categoría]</p>
+            <h2>[Título de presentación]</h2>
+            <p>[Descripción]</p>
+            <a href="#spaces">[Ver opciones →]</a>
+          </header>
+          <!-- Añade una imagen con alt, width, height y loading="lazy". -->
+        </section>
+        <!-- Fin · Nosotros -->
+        <!-- Inicio · Espacios -->
+        <section class="container split" id="spaces">
+          <header class="section-intro">
+            <p class="eyebrow">[Categoría]</p>
+            <h2>[Título de servicios]</h2>
+            <p>[Descripción de servicios]</p>
+          </header>
+          <ul class="space-list">
+            <li>
+              <article class="space-card">
+                <span class="icon" aria-hidden="true">▦</span>
+                <div>
+                  <h3>[Servicio]</h3>
+                  <p>[Descripción]</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="space-card">
+                <span class="icon" aria-hidden="true">▣</span>
+                <div>
+                  <h3>[Servicio]</h3>
+                  <p>[Descripción]</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="space-card">
+                <span class="icon" aria-hidden="true">◉</span>
+                <div>
+                  <h3>[Servicio]</h3>
+                  <p>[Descripción]</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <!-- Fin · Espacios -->
+        <!-- Inicio · Preguntas y boletín -->
+        <section class="container split" id="faq">
+          <div>
+            <h2>[Título de preguntas]</h2>
+            <details class="question">
+              <summary>[Pregunta]</summary>
+              <p>[Respuesta]</p>
+            </details>
+            <details class="question">
+              <summary>[Pregunta]</summary>
+              <p>[Respuesta]</p>
+            </details>
+            <details class="question">
+              <summary>[Pregunta]</summary>
+              <p>[Respuesta]</p>
+            </details>
+          </div>
+          <aside class="newsletter">
+            <h2>[Título del boletín]</h2>
+            <p>[Descripción del boletín]</p>
+            <form action="#faq">
+              <label for="faq-email">Correo electrónico</label>
+              <div class="form-row">
+                <div class="field">
+                  <input id="faq-email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required aria-describedby="faq-error">
+                  <small class="error" id="faq-error">Escribe un correo electrónico válido.</small>
+                </div>
+                <button class="btn-primary" type="submit">[Acción]</button>
+              </div>
+            </form>
+          </aside>
+        </section>
+        <!-- Fin · Preguntas y boletín -->
+        <!-- Inicio · Opiniones -->
+        <section class="container" id="testimonials">
+          <p class="eyebrow">[Categoría]</p>
+          <h2>[Título de opiniones]</h2>
+          <div class="carousel" tabindex="0" role="group" aria-label="Tarjetas de opiniones">
+            <article class="testimonial-card" id="testimonial-1" aria-labelledby="author-1">
+              <figure>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">[AB]</span>
+                  <strong id="author-1">[Nombre]</strong>
+                  <p>[Ocupación]</p>
+                </figcaption>
+                <blockquote>[Opinión]</blockquote>
+              </figure>
+            </article>
+            <article class="testimonial-card" id="testimonial-2" aria-labelledby="author-2">
+              <figure>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">[AB]</span>
+                  <strong id="author-2">[Nombre]</strong>
+                  <p>[Ocupación]</p>
+                </figcaption>
+                <blockquote>[Opinión]</blockquote>
+              </figure>
+            </article>
+            <article class="testimonial-card" id="testimonial-3" aria-labelledby="author-3">
+              <figure>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">[AB]</span>
+                  <strong id="author-3">[Nombre]</strong>
+                  <p>[Ocupación]</p>
+                </figcaption>
+                <blockquote>[Opinión]</blockquote>
+              </figure>
+            </article>
+          </div>
+          <nav class="indicators" aria-label="Seleccionar opinión">
+            <a href="#testimonial-1" aria-label="Ver opinión 1">●</a>
+            <a href="#testimonial-2" aria-label="Ver opinión 2">●</a>
+            <a href="#testimonial-3" aria-label="Ver opinión 3">●</a>
+          </nav>
+        </section>
+        <!-- Fin · Opiniones -->
+        <!-- Inicio · Precios -->
+        <section class="container" id="pricing">
+          <h2>[Título de planes]</h2>
+          <div class="plans">
+            <article class="plan">
+              <h3>[Plan]</h3>
+              <strong>[Precio y periodicidad]</strong>
+              <ul>
+                <li>[Beneficio]</li>
+                <li>[Beneficio]</li>
+                <li>[Beneficio]</li>
+              </ul>
+              <a class="btn-primary" href="#faq">[Acción del plan]</a>
+            </article>
+            <article class="plan featured">
+              <h3>[Plan]</h3>
+              <strong>[Precio y periodicidad]</strong>
+              <ul>
+                <li>[Beneficio]</li>
+                <li>[Beneficio]</li>
+                <li>[Beneficio]</li>
+              </ul>
+              <a class="btn-primary" href="#faq">[Acción del plan]</a>
+            </article>
+            <article class="plan">
+              <h3>[Plan]</h3>
+              <strong>[Precio y periodicidad]</strong>
+              <ul>
+                <li>[Beneficio]</li>
+                <li>[Beneficio]</li>
+                <li>[Beneficio]</li>
+              </ul>
+              <a class="btn-primary" href="#faq">[Acción del plan]</a>
+            </article>
+          </div>
+        </section>
+        <!-- Fin · Precios -->
+      </main>
+      <!-- Inicio · Pie de página -->
+      <footer class="site-footer">
+        <div class="container">
+          <p>[Aviso de derechos]</p>
+          <nav aria-label="Pie de página">
+            <a href="#about">[Sección 2]</a>
+            <a href="#spaces">[Sección 3]</a>
+            <a href="#testimonials">[Sección 5]</a>
+            <a href="#home">Volver arriba ↑</a>
+          </nav>
+        </div>
+      </footer>
+      <!-- Fin · Pie de página -->
+    </body>
+  </html>

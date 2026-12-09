@@ -1,6 +1,133 @@
 :root{
-    --redColor: #d00000,
-    --blackColor: #031926,
-    --whiteColor: #ffffff
-
+    --linksColor: #c1121f;
+    --linksColorActive: #780000;
+    --redColor: #d00000;
+    --blackColor: #031926;
+    --whiteColor: #ffffff;
+    --typeTextOfTitle: "Montserrat", sans-serif;
+    --typeoftext: "Inter", sans-serif;
+    --smallSize: 0.875rem;
+    --midSize: 1rem;
+    --bigSize: 2rem
 }
+
+body{
+    background-color: var(--blackColor);
+    font-family: var(--typeoftext);
+    color: var(--whiteColor);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    font-family:  var(--typeTextOfTitle);
+}
+
+/* Stiles header */
+
+header{
+        display: flex;
+        flex-direction: column;
+        gap: var(--midSize);
+        align-items: flex-start;
+        margin: var(--midSize) 1.5rem;
+        border-bottom: 1px solid var(--whiteColor);
+}
+
+
+.list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--midSize);
+    list-style: none;
+    align-items: center;
+    padding-left: 0 ;
+}
+
+
+.list a{
+    text-decoration: none;
+    color: var(--whiteColor);
+}
+
+.list a:hover{
+    color: var(--linksColor);
+}
+
+.list a:active{
+    color: var(--linksColorActive);
+}
+img{
+    width: 6rem;
+    height: auto;
+}
+
+/* Stiles main */
+
+main{
+    padding-top: var(--bigSize);
+    margin: 0 1.5rem;
+}
+
+.hero{
+    display: flex;
+    flex-direction: column;
+    gap: var(--midSize);
+    align-items: flex-start;
+}
+
+.hero div{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.designTitle{
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+.designArticle{
+    margin-top: var(--bigSize);
+    display: flex;
+    flex-direction: column;
+    gap: var(--smallSize);
+    align-items: center;
+    text-align: center ;
+}
+
+.heroLink{
+    color: var(--whiteColor);
+}
+
+.hero div img{
+    width: 18rem;
+    height: auto;
+}
+button{
+    border: 2px solid ;
+    border-radius: var(--midSize);
+    background-color: var(--redColor);
+    padding: var(--smallSize);
+}
+
+button:hover{
+    background-color: var(--linksColorActive);
+}
+
+button:active{
+    background-color: var(--linksColor);
+}
+
+
+.section{
+    display: flex;
+    flex-direction: column;
+    gap: var(--bigSize);
+    margin: var(--bigSize) 0;
+}
+
